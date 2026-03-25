@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accident Detection Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="dashboard-shell">
+    <header class="topbar">
+      <div class="topbar-copy">
+        <p class="eyebrow">Monitoring System</p>
+        <h1>Accident Detection Prototype</h1>
+        <p class="subtitle">Live simulation control, detector telemetry, and multi-camera road monitoring in one dashboard.</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="start-sim" class="btn btn-primary" type="button">Start Simulation</button>
+        <button id="toggle-sim" class="btn btn-neutral" type="button">Pause</button>
+        <button id="reset-sim" class="btn btn-neutral" type="button">Reset</button>
+        <button id="spawn-risk" class="btn btn-accent" type="button">Replay Collision</button>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <div class="monitoring-stack">
+        <section class="card simulation-card">
+          <div class="card-head">
+            <div>
+              <p class="section-label">Main Simulation Panel</p>
+              <h2>Intersection Monitoring</h2>
+            </div>
+            <div id="status-pill" class="status-pill">Monitoring normally</div>
+          </div>
+          <div class="simulation-stage">
+            <canvas id="world" width="960" height="600" aria-label="Traffic simulation canvas"></canvas>
+          </div>
+          <div class="legend">
+            <span><i class="swatch swatch-safe"></i> Normal flow</span>
+            <span><i class="swatch swatch-risk"></i> Risk signal</span>
+            <span><i class="swatch swatch-alert"></i> Accident detected</span>
+            <span><i class="swatch swatch-camera"></i> Camera coverage</span>
+          </div>
+        </section>
+
+        <section class="card bottom-card">
+          <div class="card-head bottom-card-head">
+            <div>
+              <p class="section-label">Bottom Panel</p>
+              <h2>Camera Preview Thumbnails</h2>
+            </div>
+          </div>
+
+          <div class="camera-strip">
+            <button id="camera-top" class="camera-thumb" data-camera-id="cam-1" type="button" aria-label="Open top camera preview">
+              <span class="camera-meta">
+                <span class="camera-name">Camera 01</span>
+                <span class="camera-desc">North Road View</span>
+              </span>
+              <canvas id="cam-north" width="240" height="140"></canvas>
+            </button>
+
+            <button id="camera-left" class="camera-thumb" data-camera-id="cam-2" type="button" aria-label="Open left camera preview">
+              <span class="camera-meta">
+                <span class="camera-name">Camera 02</span>
+                <span class="camera-desc">East Corner View</span>
+              </span>
+              <canvas id="cam-east" width="240" height="140"></canvas>
+            </button>
+
+            <button id="camera-truck" class="camera-thumb" data-camera-id="cam-3" type="button" aria-label="Open truck approach camera preview">
+              <span class="camera-meta">
+                <span class="camera-name">Camera 03</span>
+                <span class="camera-desc">Wide Junction View</span>
+              </span>
+              <canvas id="cam-overview" width="240" height="140"></canvas>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="card sidebar-card">
+        <div class="card-head compact">
+          <div>
+            <p class="section-label">System Summary</p>
+            <h2>Telemetry</h2>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-tile">
+            <span class="metric-label">Vehicles Count</span>
+            <strong id="vehicle-count">0</strong>
+          </article>
+          <article class="metric-tile">
+            <span class="metric-label">Camera Feeds Count</span>
+            <strong>3</strong>
+          </article>
+          <article class="metric-tile">
+            <span class="metric-label">Incident Count</span>
+            <strong id="incident-count">0</strong>
+          </article>
+        </div>
+
+        <section class="detector-panel">
+          <div class="card-head compact">
+            <div>
+              <p class="section-label">Detector Output</p>
+              <h2>Decision Engine</h2>
+            </div>
+          </div>
+          <div class="info-row">
+            <span>Decision</span>
+            <strong id="decision-badge" class="decision safe">No Accident</strong>
+          </div>
+          <div class="info-row">
+            <span>Confidence</span>
+            <strong id="confidence-score">12%</strong>
+          </div>
+          <div class="explanation-box">
+            <h3>Explanation</h3>
+            <ul id="reason-list"></ul>
+          </div>
+        </section>
+
+        <section class="log-panel">
+          <div class="card-head compact">
+            <div>
+              <p class="section-label">Activity</p>
+              <h2>System Log</h2>
+            </div>
+          </div>
+          <div id="event-log" class="event-log"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
